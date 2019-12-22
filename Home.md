@@ -1,75 +1,75 @@
 ERICA_TbS Wiki 에 오신 것을 환영합니다!
 
 # 목차
-##개발 환경
-##이 게임은 무엇인가?
-##이름을 짓는 규칙
-##클래스 설명
+## 개발 환경
+## 이 게임은 무엇인가?
+## 이름을 짓는 규칙
+## 클래스 설명
 
-#개발 환경
+# 개발 환경
 OS : VirtualBox 에서 실행한 Ubuntu 18.04
 IDE(Framework) : 이클립스
 언어 : Java 1.8
 
-#이 게임은 무엇인가?
+# 이 게임은 무엇인가?
 미완성 게임이므로 이 게임이 무엇인지 잘 모를 수 있습니다.
 본래는 포켓몬스터처럼 동료를 모으고 턴마다 스킬을 서로 사용해가며 적들을 무찔러나가는 컨셉이었습니다.
 그런데 시간이 부족하여 만들지 못하였습니다.
 
-#이름을 짓는 규칙
+# 이름을 짓는 규칙
 0. 이름에 둘 이상의 단어를 사용할 시, 두 번째 단어의 맨 앞 글자는 대문자를 사용한다.
 1. 상수는 모든 문자를 대문자로 사용하고, 단어 구분은 언더바 '_' 를 사용한다.
 2. 함수 및 변수 이름은 반드시 소문자로 시작한다.
 3. 클래스 이름은 반드시 대문자로 시작한다.
 
-#클래스 설명
-##Controller Package
+# 클래스 설명
+## Controller Package
 이 패키지 안 클래스들은 사용자로부터 받는 입력을 처리하고, 모델 클래스에 속한 객체를 이용해 정보를 불러오고, 가공하여
 뷰에게 전달하는 클래스들입니다. 컨트롤러들의 이름은 반드시 뒤에 Controller가 붙습니다.
-###Main
+### Main
 실행용 클래스입니다. main 함수가 들어있는 클래스는 가급적 간단한 게 좋다고 들어서 MainApp과 분리하였습니다.
-###MainApp
+### MainApp
 컨트롤러를 관리하는 클래스입니다. 컨트롤러가 바뀌면 뷰도 바뀝니다. 즉 화면이 전환됩니다.
 컨트롤러의 버튼이 setScene 함수를 호출하여 화면을 전환할 때 이 클래스를 사용합니다.
-###SceneController
+### SceneController
 컨트롤러들이 반드시 상속받아야할 추상 클래스입니다. 내부에 draw를 호출할 view 객체가 있고, update 메소드를 가지고 있습니다.
-###MMController(Main Menu Controller)
+### MMController(Main Menu Controller)
 게임을 실행했을 때 가장 먼저 마주할 화면을 관리하는 클래스입니다.
 담당하는 뷰는 MainMenuScene 입니다.
 Load Game 기능이 미구현입니다.
-###InGameController
+### InGameController
 게임을 플레이하는 화면을 관리하는 클래스입니다. 담당하는 뷰는 InGameScene 입니다.
 
-##Model Package
+## Model Package
 이 패키지 안 클래스들은 게임을 하는데 필요한 데이터들을 불러오고 컨트롤러에 넘겨주는 클래스입니다.
 또한 컨트롤러가 호출할 때 정해진 연산을 수행합니다.
-###BattleField
+### BattleField
 플레이어가 적을 무찌르는 전장의 정보를 관리하는 클래스입니다.
 내부 클래스는 Unit을 파라미터로 만드는 FieldUnit이 있습니다.
-###MapData
+### MapData
 플레이어가 이동할 맵의 정보를 관리하는 클래스입니다.
 트리 기반으로 구현 예정입니다.
-###Skill & SkillConstCollect (Skill Constant Collection)
+### Skill & SkillConstCollect (Skill Constant Collection)
 플레이어가 조종하는 유닛의 스킬의 계층 구조를 관리하는 클래스들입니다.
 개발이 진행됨에 따라서 상수가 많이 필요할 것 같아 자주 사용하는 상수들을 SkillConstCollect 인터페이스를 이용해 분리했습니다.
-###SkillManager
+### SkillManager
 이 클래스는 스킬 클래스들의 정보를 관리합니다.
 유닛에 맞게 Skill 객체를 생성하여 전달해주는 기능이 구현 예정입니다.
-###Unit
+### Unit
 플레이어가 조종할 유닛의 정보를 담고 있는 클래스입니다.
 
-##View Package
+## View Package
 이 패키지 안에는 게임 화면을 그리는 데 필요한 주요 구성 요소들이 모여있고, 게임 화면을 그리는 데 관여하는 클래스들이 있습니다.
-###ColorSet & FontSet
+### ColorSet & FontSet
 게임 전반의 색과 폰트를 통일하기 위해 만들어진 클래스들입니다.
-###GFrame
+### GFrame
 게임 화면의 크기를 미리 설정해 둔 클래스입니다.
-###SceneView
+### SceneView
 이 클래스는 SceneController 의 관리를 받는 뷰가 상속받아야할 추상 클래스입니다.
 뷰의 크기를 미리 지정하고, draw 메소드를 갖고 있습니다.
-###MainMenuScene
+### MainMenuScene
 MMController 에 맞는 버튼들을 만들고 위치를 배치하는 클래스입니다.
-###InGameScene
+### InGameScene
 InGameController 로부터 DrawInfo를 받아서 화면을 출력하는 클래스입니다.
-###MainMenuButton
+### MainMenuButton
 메인 메뉴에 들어갈 버튼들의 크기나 폰트 등을 미리 지정한 일종의 레이아웃입니다.
