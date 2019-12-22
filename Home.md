@@ -10,6 +10,7 @@ ERICA_TbS Wiki 에 오신 것을 환영합니다!
 OS : VirtualBox 에서 실행한 Ubuntu 18.04
 
 IDE(Framework) : 이클립스
+
 언어 : Java 1.8
 
 # 이 게임은 무엇인가?
